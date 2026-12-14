@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be an $m$-element set and let $\\mathcal F$ be a family of $r$-element subsets of $V$, partitioned into ordered nonempty layers $L_0,\\ldots,L_N$.",
+      "id": "ground-set-and-layer-indices",
+      "lean_fragment": "  ∀ (m r N : ℕ) (layers : Fin (N + 1) → Finset (Finset (Fin m))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m,r,N$ be integers with $m\\ge r\\ge 1$ and $N\\ge 0$.",
+      "id": "size-constraints",
+      "lean_fragment": "    1 ≤ r →\n    r ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V$ be an $m$-element set and let $\\mathcal F$ be a family of $r$-element subsets of $V$, partitioned into ordered nonempty layers $L_0,\\ldots,L_N$.",
+      "id": "partition-and-uniformity",
+      "lean_fragment": "    (∀ i, (layers i).Nonempty) →\n    (∀ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i → F.card = r) →\n    (∀ (i j : Fin (N + 1)) (F : Finset (Fin m)),\n      F ∈ layers i → F ∈ layers j → i = j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists F\\in L_i,\\ S\\subseteq F",
+      "id": "occurrence-in-a-layer",
+      "lean_fragment": "    let occursInLayer (S : Finset (Fin m)) (i : Fin (N + 1)) : Prop :=\n      ∃ F ∈ layers i, S ⊆ F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family is one-layered if, for every nonempty $S\\subseteq V$, the index set $\\{i\\in\\{0,\\ldots,N\\}\\mid \\exists F\\in L_i,\\ S\\subseteq F\\}$ is an interval, possibly empty.",
+      "id": "interval-condition",
+      "lean_fragment": "    (∀ (S : Finset (Fin m)) (i j k : Fin (N + 1)),\n      S.Nonempty → i ≤ j → j ≤ k →\n        occursInLayer S i → occursInLayer S k → occursInLayer S j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the graph on $V$ in which two distinct vertices are adjacent if they occur together in some member of $\\mathcal F$.",
+      "id": "co-occurrence-graph",
+      "lean_fragment": "    let shareMember (u v : Fin m) : Prop :=\n      ∃ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i ∧ u ∈ F ∧ v ∈ F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family is flag if no member of $\\mathcal F$ is contained in a clique with $r+1$ vertices.",
+      "id": "flag-condition",
+      "lean_fragment": "    (∀ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i →\n      ¬ ∃ C : Finset (Fin m), F ⊆ C ∧ C.card = r + 1 ∧\n        (∀ u ∈ C, ∀ v ∈ C, u ≠ v → shareMember u v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every flag one-layered family of $r$-element subsets of an $m$-element set has at most $m-r+1$ layers.",
+      "id": "layer-bound",
+      "lean_fragment": "    N + 1 ≤ m - r + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-434788947f0c3d89915b06f70c7ae1323a558c2c",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean statement expresses the conjecture for all finite ground sets and ordered partitions of uniform set families. It states the interval condition for every nonempty subset and the flag condition for each member using the co-occurrence graph of the whole family.",
+      "credit": "Bruno Benedetti and Giuliamaria Menara posed Conjecture 7.1. Karim Adiprasito and Bruno Benedetti proved the diameter bound for normal flag complexes. Benedetti and Menara report testing tens of thousands of random flag layered families of ranks two, three and four and finding no counterexample.",
+      "motivation": "Distance layers in a normal flag complex satisfy the Adiprasito–Benedetti bound. The conjecture asks whether the same bound on the number of layers holds for every flag family with the interval property. Such a bound would give the authors a base case for estimates that also account for flag deficiency.",
+      "statement": "Every flag one-layered family of $r$-element subsets of an $m$-element set has at most $m-r+1$ layers. Prove or disprove this bound.",
+      "title": "The layer bound for flag one-layered set families"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题量化于任意有限地面集及其等势子集族的有序分割。区间条件逐一检查每个非空子集，旗形条件使用整个集合族的共现图逐一检查每个成员。",
+      "credit": "Bruno Benedetti 和 Giuliamaria Menara 提出猜想七点一。Karim Adiprasito 和 Bruno Benedetti 证明了正常旗形复形的直径界。Benedetti 和 Menara 报告检验了数万组秩为二、三、四的随机旗形分层集合族，未找到反例。",
+      "motivation": "正常旗形复形的距离分层满足 Adiprasito 与 Benedetti 的直径界所导出的层数上界。猜想询问这个上界能否推广到所有满足区间条件的旗形集合族。该上界可作为论文按旗形亏损估计层数的递归基例。",
+      "statement": "设 $\\mathcal F$ 是一个 $m$ 元集合的 $r$ 元子集所成的旗形一分层族。证明或否证 $\\mathcal F$ 的层数至多为 $m-r+1$。",
+      "title": "旗形一分层集合族的层数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-165133-A7A8-LayerBoundForFlagOneLayeredSetFamilies",
+  "review_scope": {
+    "boundary_cases": "m=r 时只有地面集这一种 r 元成员，非空分割恰有一层。r=1 时每层选一个单点成员即可注入地面集，故至多 m 层。r=2 时旗形等价于共现图无三角形。N=0 时共有一层，由 m≥r 即满足上界。",
+    "correspondence": {
+      "conclusion": "分割的层数为 N+1，猜想要求 N+1≤m−r+1。原文指出 r=1 平凡，r=2 是无三角形图的边分层情形，并在第一版中列为开放。https://arxiv.org/pdf/2611.08071v1#page=15",
+      "correspondence": "以双射 V ≃ Fin m 重标顶点，按 0 到 N 的顺序给层编号。重标保持基数、包含、成员关系与共现边，层号的顺序保持介于两个层号之间的关系。反向取各层之并为集合族，层的非空性与成员所属层的唯一性给出原文所需的分割。",
+      "definitions": "第 5 页定义有序非空分层及对每个非空子集的出现区间。第 15 页用整个集合族的顶点对共现定义图，并要求每个成员均不得包含于一个 r+1 点团。https://arxiv.org/pdf/2611.08071v1#page=5 https://arxiv.org/pdf/2611.08071v1#page=15",
+      "hypotheses": "量词遍历 m≥r≥1、N≥0 及所有有序分割。每层非空，每个成员恰有 r 个不同顶点且只属于一层。对每个非空 S，S 被某个层成员包含的层号集合是区间。全族共现图满足原文的逐成员旗形条件。https://arxiv.org/pdf/2611.08071v1#page=5 https://arxiv.org/pdf/2611.08071v1#page=15",
+      "reviewer": "site-review-_Myb-wfZUBx4OgkWkf1sIYhsijbZnKvfUs_GUUrFlv0",
+      "scope": "核对固定论文第一版、双语登记、冻结源码及固定实施请求。原文以猜想 7.1 作为引理 7.2 与条件性主定理 E 的前提。论文第 21 页问题 9.1 研究旗形补全的正常性。https://arxiv.org/pdf/2611.08071v1#page=4 https://arxiv.org/pdf/2611.08071v1#page=15 https://arxiv.org/pdf/2611.08071v1#page=16 https://arxiv.org/pdf/2611.08071v1#page=21",
+      "source_statement": "Bruno Benedetti 与 Giuliamaria Menara 在《Diameter bounds for complexes that are close to flag or close to normal》第一版第七节第 15 页提出猜想 7.1。原文为 “Let F be a flag 1-layered family of r-subsets of an m-set. Then F has at most m − r + 1 layers.” 冻结 README 第 5 行将同一断言写为待证或待否证的猜想。https://arxiv.org/pdf/2611.08071v1#page=15"
+    },
+    "dependencies": "冻结文件导入 Mathlib，借助 Fin 的有限基数和线性次序、Finset 的成员关系、包含关系及基数和 Nat 上的算术陈述闭合命题。两个局部定义分别表达层内包含和全族顶点对共现。核对依据为冻结文本与数学推理。",
+    "domains": "地面集有恰好 m 个位置，成员可以只使用其中一部分。原文第二节按至多 m 个已用顶点计数，可以加入孤立点补齐为 m 元地面集。层和族成员都用有限集合表示，层号保留线性顺序。",
+    "nonvacuity": "对任意 m≥r≥1，在 0 至 m−1 上以起点 i=0,…,m−r 的连续 r 元窗口为唯一层成员。每个非空 S 出现于满足 max(S)−r+1≤i≤min(S) 的合法层号，故为区间或空集。任一共现边的两端相差至多 r−1，故团内的最大与最小顶点相差至多 r−1，任何团至多有 r 点。这些分层达到 m−r+1 层。",
+    "preparer": "site-publication-434788947f0c3d89915b06f70c7ae1323a558c2c",
+    "reviewer": "site-review-_Myb-wfZUBx4OgkWkf1sIYhsijbZnKvfUs_GUUrFlv0",
+    "source_sha256": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2",
+    "target_digest": "403a6bae3112e4d97b78801e88d88b0da0ebac1acee0194f20638cce06b53db4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruno Benedetti",
+      "Giuliamaria Menara"
+    ],
+    "locator": "Section Seven, page fifteen, Conjecture Seven dot One.",
+    "path": "README.md",
+    "prior_credit": "Bruno Benedetti and Giuliamaria Menara posed the conjecture in the cited preprint. The Adiprasito–Benedetti theorem gives the special case of distance layerings of normal flag complexes.",
+    "revision": "434788947f0c3d89915b06f70c7ae1323a558c2c",
+    "sha256": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2"
+  },
+  "source_digest": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2",
+  "sources": {
+    "README.md": {
+      "sha256": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m r N : ℕ) (layers : Fin (N + 1) → Finset (Finset (Fin m))),\n    let occursInLayer (S : Finset (Fin m)) (i : Fin (N + 1)) : Prop :=\n      ∃ F ∈ layers i, S ⊆ F\n    let shareMember (u v : Fin m) : Prop :=\n      ∃ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i ∧ u ∈ F ∧ v ∈ F\n    1 ≤ r →\n    r ≤ m →\n    (∀ i, (layers i).Nonempty) →\n    (∀ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i → F.card = r) →\n    (∀ (i j : Fin (N + 1)) (F : Finset (Fin m)),\n      F ∈ layers i → F ∈ layers j → i = j) →\n    (∀ (S : Finset (Fin m)) (i j k : Fin (N + 1)),\n      S.Nonempty → i ≤ j → j ≤ k →\n        occursInLayer S i → occursInLayer S k → occursInLayer S j) →\n    (∀ (i : Fin (N + 1)) (F : Finset (Fin m)), F ∈ layers i →\n      ¬ ∃ C : Finset (Fin m), F ⊆ C ∧ C.card = r + 1 ∧\n        (∀ u ∈ C, ∀ v ∈ C, u ≠ v → shareMember u v)) →\n    N + 1 ≤ m - r + 1\n",
+    "state": "preparing",
+    "target_digest": "403a6bae3112e4d97b78801e88d88b0da0ebac1acee0194f20638cce06b53db4"
+  },
+  "target_id": "proposition"
+}
