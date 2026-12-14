@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-165133-A7A8-LayerBoundForFlagOneLayeredSetFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "403a6bae3112e4d97b78801e88d88b0da0ebac1acee0194f20638cce06b53db4",
+      "source": {
+        "revision": "434788947f0c3d89915b06f70c7ae1323a558c2c",
+        "path": "README.md",
+        "sha256": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2",
+        "authors": [
+          "Bruno Benedetti",
+          "Giuliamaria Menara"
+        ],
+        "locator": "Section Seven, page fifteen, Conjecture Seven dot One.",
+        "prior_credit": "Bruno Benedetti and Giuliamaria Menara posed the conjecture in the cited preprint. The Adiprasito–Benedetti theorem gives the special case of distance layerings of normal flag complexes."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every flag one-layered family of $r$-element subsets of an $m$-element set has at most $m-r+1$ layers. Prove or disprove this bound.",
+          "title": "The layer bound for flag one-layered set families",
+          "value": "The conjecture asks whether the diameter bound for normal flag complexes extends to the layer counts of arbitrary flag families with the interval property."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal F$ 是一个 $m$ 元集合的 $r$ 元子集所成的旗形一分层族。证明或否证 $\\mathcal F$ 的层数至多为 $m-r+1$。",
+          "title": "旗形一分层集合族的层数上界",
+          "value": "该猜想询问正常旗形复形的距离分层所满足的上界，能否推广到满足区间条件的任意旗形集合族的分层。"
+        }
+      }
+    }
+  }
 }
