@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 时指标类型只有 0。地面集允许出现未使用的顶点。",
+      "clause": "ground-set-and-layer-indices",
+      "conclusion": "每个原文实例可转成 Lean 层函数。反向直接取 Fin m 为地面集，按指标顺序读出各层。",
+      "definitions": "Fin m 有恰好 m 个元素。Fin (N+1) 按自然数值排序，其值恰为 0,…,N。层函数的每个值为顶点有限子集组成的有限集合。",
+      "dependencies": "用 Fin 的基数和顺序，以及有限集合在双射下的像与逆像。",
+      "hypotheses": "任意 m 元集存在到 Fin m 的双射。其在子集上的像保持基数和包含，在层上的像保持成员关系。",
+      "nonvacuity": "给 m=r=1、N=0，取唯一层为只含唯一单点成员的集合。",
+      "quantifiers": "m、r、N 和层函数全称量化。给定 N，层号遍历 Fin (N+1)，顶点遍历 Fin m。",
+      "scope_and_credit": "README 第 13 行第二句与 Target 第 4 行逐字命中。地面集、层序和族成员见第 5 页。https://arxiv.org/pdf/2611.08071v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=1 及 m=r 都在题域内。m<r 时无法形成 r 元成员。",
+      "clause": "size-constraints",
+      "conclusion": "保留全部正秩和所有可容纳该秩的有限地面集。r≤m 保证自然数减法 m−r 与对应的整数差相同。",
+      "definitions": "原文的整数域 m≥r≥1、N≥0 与满足上述约束的自然数组一一对应。N≥0 由类型给出。",
+      "dependencies": "用 Nat 的顺序和有限子集的基数上界。",
+      "hypotheses": "存在任一层中的 r 元成员即推出 r≤m，显式约束与原文参数域一致。",
+      "nonvacuity": "任意 m≥r≥1，取一层，令其唯一成员为前 r 个顶点。",
+      "quantifiers": "对自然数 m、r、N，显式假设 1≤r 与 r≤m。",
+      "scope_and_credit": "README 第 13 行首句与 Target 第 9 至 10 行逐字命中。第 5 页明确给出 m≥r≥1。https://arxiv.org/pdf/2611.08071v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不同层的不同成员允许共用顶点，跨层唯一性只约束同一个成员。单层可含多个成员。",
+      "clause": "partition-and-uniformity",
+      "conclusion": "这些条件等价于某个 r 元子集族已被有序分割成非空层。原文的分割反向逐项满足条件。",
+      "definitions": "取各层之并为集合族。并中每个成员至少属一层，双重成员条件 i=j 给出唯一性。双层 Finset 将顶点与族成员都视为集合。",
+      "dependencies": "用 Finset.Nonempty、Finset.card 和成员关系。地面集的幂集有限，故各层可用有限集合表示。",
+      "hypotheses": "每层非空，每个成员恰有 r 个顶点，各层作为成员的集合两两不交。",
+      "nonvacuity": "四个顶点上的两条不相交边分别放入两层，每层有一个成员，且基数为二。",
+      "quantifiers": "非空性遍历每个 i，基数条件遍历每个 i 及其中的每个 F，唯一性遍历所有 i、j 和它们共同包含的成员 F。",
+      "scope_and_credit": "README 第 13 行第二句与 Target 第 11 至 14 行逐字命中。第 5 页以 r 元子集的集合及其分割为对象。https://arxiv.org/pdf/2611.08071v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 |S|>r，则没有出现层号。若 S 本身是 r 元成员，包含关系迫使见证等于 S，故由分割唯一性知只在一层出现。",
+      "clause": "occurrence-in-a-layer",
+      "conclusion": "对固定 S 收集满足谓词的 i，得到原文使用的出现层号集合。",
+      "definitions": "occursInLayer S i 等价于存在 F∈Lᵢ 且 S⊆F。S 的所有顶点须同时在单个见证 F 中。",
+      "dependencies": "用有限集包含和等基数的包含推出相等。",
+      "hypotheses": "定义可用于任意有限子集。区间前提将 S 的使用范围限定为非空。",
+      "nonvacuity": "含边 {0,1} 的一层为 {0} 与 {0,1} 都提供见证。仅含两条不相交边的层中，分属两条边的顶点各自出现，它们组成的二元集没有共同见证。",
+      "quantifiers": "任意 S 及固定层号 i 下，存在量词寻找该层的成员 F。",
+      "scope_and_credit": "README 第 15 行的存在式与 Target 第 5 至 6 行逐字命中。单成员见证来自第 5 页。https://arxiv.org/pdf/2611.08071v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=j 或 j=k 时结论已经是端点前提。S 未出现时蕴含式自动成立。空 S 在各非空层都出现，省去它与原文一致。",
+      "clause": "interval-condition",
+      "conclusion": "三点条件与论文所要求的出现层号区间等价。相邻两层可以使用彼此不相交的顶点。",
+      "definitions": "有限线序中的区间包含任意两个成员之间的所有点。非空时可用最小与最大指标恢复整个区间，空集与单点集均满足三点条件。",
+      "dependencies": "用 Fin 的线性次序和有限非空指标集的最小值与最大值。",
+      "hypotheses": "每个端点分别有该层的成员作见证。中间层的见证可和端点见证不同。",
+      "nonvacuity": "连续窗口分层中，包含非空 S 的窗口起点恰满足 max(S)−r+1≤i≤min(S) 并落在合法层号内，因此可有跨多层出现的子集。",
+      "quantifiers": "对每个非空 S 和全部 i≤j≤k，若 S 在 i、k 出现，则须在 j 出现。",
+      "scope_and_credit": "README 第 15 行整句与 Target 第 15 至 17 行逐字命中。第 5 页量化每个非空 S。https://arxiv.org/pdf/2611.08071v1#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "未使用顶点是孤立点。r=1 时不同顶点无法共现，故图无边。",
+      "clause": "co-occurrence-graph",
+      "conclusion": "将每对不同顶点的共现性质代入团条件，得到与原文图上完全相同的团。",
+      "definitions": "对不同顶点，shareMember u v 当且仅当某层的某个成员同时含 u、v，即两者形成一条共现边。交换顶点保持同一见证。",
+      "dependencies": "用层并与有限集合成员关系解释图的边。",
+      "hypotheses": "共现边可来自任意层。无自环的约定由 Target 第 20 行的 u≠v 实现。",
+      "nonvacuity": "三点上顺次分层的边 {0,1} 与 {1,2} 生成两条共现边，0 和 2 无共同成员。",
+      "quantifiers": "给定 u、v，shareMember 在全部层号和成员中取存在见证，团条件只对相异的 u、v 使用该谓词。",
+      "scope_and_credit": "README 第 17 行首句与 Target 第 7 至 8 行逐字命中。相异性见 Target 第 20 行和论文第 15 页的顶点对定义。https://arxiv.org/pdf/2611.08071v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=r 时不存在 r+1 点候选团。r=2 时任何三角形包含图的边，且共现图每条边都是族成员，因此旗形恰等价于无三角形。",
+      "clause": "flag-condition",
+      "conclusion": "Lean 和原文采用同一逐成员旗形条件，允许出现未包含任何族成员的团。",
+      "definitions": "候选团要求 F⊆C、C.card=r+1，且 C 中每对异点在全族某个成员中共现。每个 F 本身为 r 点团。",
+      "dependencies": "用成员的基数 r、有限集添一点的基数公式，以及团的任意子集仍成团。",
+      "hypotheses": "若一个更大的团包含 F，取团中任何一个不在 F 的点添入 F 即得到 r+1 点团。逐成员排除 r+1 点团就排除了成员的一切严格团扩张。",
+      "nonvacuity": "秩三的单层族可取 {a,b,x}、{a,c,y}、{b,c,z}，六点互异。每个成员的专属点只有两个邻点，故该成员无法扩成四点团。a、b、c 成团且该三元集未列为成员。",
+      "quantifiers": "对每层 i 及其中每个 F，排除含 F 的 r+1 元子集 C 满足所有不同顶点对的共现条件。",
+      "scope_and_credit": "README 第 17 行第二句与 Target 第 18 至 20 行逐字命中。第 15 页在猜想前给出同一旗形条件。https://arxiv.org/pdf/2611.08071v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=r 时仅有一个可能的 r 元集且有一层。N=0 时上界至少为一。r=1 时上界为 m，可用各层单点成员互异直接推出。",
+      "clause": "layer-bound",
+      "conclusion": "Lean 的不等式与原文同值。各项假设的双向对应使闭合 Lean 命题保留原猜想的全称范围。",
+      "definitions": "L₀ 至 L_N 共 N+1 层。距离分层特例的最大指标是从起始面的最大距离。",
+      "dependencies": "用 Fin (N+1) 的基数、Nat 减法以及地面集重标下各项前提的保持性。",
+      "hypotheses": "r≤m 使 Nat 减法与整数差一致。每层非空保证 N+1 正是实际层数。",
+      "nonvacuity": "以起点 0 到 m−r 的连续 r 元窗口各占一层，满足区间性质且共现图各团至多 r 点，故等号可达到。",
+      "quantifiers": "对每个满足全部前提的分层，要求 N+1≤m−r+1。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 21 行逐字命中。原文结论来自第 15 页猜想 7.1，正常旗形复形特例归于 AB14。https://arxiv.org/pdf/2611.08071v1#page=15 https://arxiv.org/pdf/2611.08071v1#page=22",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87af39ad5f9700ef67c799cdb35d9d008a8c1575cbf687d9fefa8a453a1e8763",
+  "repository": "lean4human/L4H-20261214-165133-A7A8-LayerBoundForFlagOneLayeredSetFamilies",
+  "reviewer_operation": "site-review-_Myb-wfZUBx4OgkWkf1sIYhsijbZnKvfUs_GUUrFlv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 首页署名 Bruno Benedetti 和 Giuliamaria Menara，arXiv:2611.08071v1 的日期为 2026 年 11 月 5 日。PDF 的 SHA-256 为 f4bcf44abec02c5d684fd9f268f22444dd2743c1eb680854c2bb278baa476788，与本题及母档的来源坐标一致。印刷第 15 页即 PDF 第 15 页。猜想 7.1 原句为 “Let F be a flag 1-layered family of r-subsets of an m-set. Then F has at most m − r + 1 layers.” 第 5 页给出有序非空层、对非空 S 的区间性质及 m、r 的取值域。第 15 页给出逐成员检验的旗形条件及层数断言。冻结版的定义、量词、前提和结论均可由这两处核对。https://arxiv.org/pdf/2611.08071v1#page=1 https://arxiv.org/pdf/2611.08071v1#page=5 https://arxiv.org/pdf/2611.08071v1#page=15\n\n两位作者提出猜想，并报告对秩二、三、四的数万组随机旗形分层族的计算检验。第 2 页及第 15 页将正常旗形复形的距离分层特例归于 Karim Adiprasito 和 Bruno Benedetti 的定理，第 22 页的 AB14 对应其 2014 年论文。取正常旗形复形的对偶图中最长最短路的一个端点为起点，距离层数恰为直径加一。第 6 页用含指定面的极大面在对偶图中的连通性推出这类距离分层的区间性质。第 5 页定理 2.1 给出一般一分层集合族的界，r=2 时线性界为 2m−3。原文在无三角形的 r=2 子域仍将猜想列为开放，且以猜想为引理 7.2 及主定理 E 的前提。开放状态和计算证据据固定第一版记载。https://arxiv.org/pdf/2611.08071v1#page=2 https://arxiv.org/pdf/2611.08071v1#page=4 https://arxiv.org/pdf/2611.08071v1#page=5 https://arxiv.org/pdf/2611.08071v1#page=6 https://arxiv.org/pdf/2611.08071v1#page=15 https://arxiv.org/pdf/2611.08071v1#page=16 https://arxiv.org/pdf/2611.08071v1#page=22\n\n固定身份把猜想 7.1 记为独立题目。母档对应论文问题 9.1，问正常纯复形在指定最小非面条件及旗形补全纯性下是否保持正常性，其已登记否证的对象是旗形补全的正常性。猜想 7.1 量化有序分层的集合族，结论为层数上界。固定实施目录交付 Target.lean、双语出版请求及身份坐标，登记的已有结果归功于 AB14 的距离分层情形。本审查确认原猜想与冻结目标的数学对应。https://arxiv.org/pdf/2611.08071v1#page=15 https://arxiv.org/pdf/2611.08071v1#page=21\n\n永久题号及修订 1、源修订 434788947f0c3d89915b06f70c7ae1323a558c2c 与管理审查坐标相符。管理审查回执为 HTTP 200，审查坐标的状态为 awaiting_review。冻结 README 第 1、5、9、13 至 17 行的标题、陈述、来源及假设逐字匹配出版请求和登记英文正文。两种语言的正文、原作者和引文均与出版请求一致。两项登记引文分别定位第 15 页猜想 7.1 和第 5 页定义与定理 2.1。冻结 Target、实施 Target、出版请求和登记中解码的 Lean 文本逐字节一致，含末尾换行。目标 SHA-256 与审查坐标一致，原出版请求文件 SHA-256 为 f4de52203fe46d16283dafc4c104f7e3ffe3271fcf7d3f6504627429c4e1a783。\n\n以参考题 Ateş 7.3 的实际接受请求核对格式。请求的 proposal 与 audit 和指定参考证据相同，HTTP 回执为 200，后续状态为 submitted。披露回执为 accepted，记录的请求摘要 405dded0adc81f81c1a797872f40687ef5bed97524be42d0b475f2a70ddb5584 与去掉 agentDisclosure 后的规范 JSON SHA-256 一致。本件采用相同的双语纯文字 reading、review_scope、逐字证据对及 supported 和 matches 审计字段。",
+  "source_digest": "7a6141832a233aece6db08c7c3c0a453a14ab47803a903d93f33a6319160b1d2",
+  "target_id": "proposition"
+}
